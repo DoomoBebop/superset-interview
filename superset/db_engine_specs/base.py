@@ -121,7 +121,7 @@ GenericDBException = Exception
 def convert_inspector_columns(cols: list[SQLAColumnType]) -> list[ResultSetColumnType]:
     result_set_columns: list[ResultSetColumnType] = []
     for col in cols:
-        result_set_columns.append({"column_name": col.get("name"), **col})  # type: ignore
+        result_set_columns.append({"column_name": col["name"], **col})
     return result_set_columns
 
 
@@ -1741,12 +1741,12 @@ class BaseEngineSpec:  # pylint: disable=too-many-public-methods
         """
 
         try:
-            tables = set(inspector.get_table_names(schema))
+            tables: set[str] = set(inspector.get_table_names(schema))
         except Exception as ex:
             raise cls.get_dbapi_mapped_exception(ex) from ex
 
         if schema and cls.try_remove_schema_from_table_name:
-            escaped_schema = re.escape(schema)
+            escaped_schema: str = re.escape(schema)
             tables = {re.sub(f"^{escaped_schema}\\.", "", table) for table in tables}
         return tables
 
@@ -1770,12 +1770,12 @@ class BaseEngineSpec:  # pylint: disable=too-many-public-methods
         """
 
         try:
-            views = set(inspector.get_view_names(schema))
+            views: set[str] = set(inspector.get_view_names(schema))
         except Exception as ex:
             raise cls.get_dbapi_mapped_exception(ex) from ex
 
         if schema and cls.try_remove_schema_from_table_name:
-            escaped_schema = re.escape(schema)
+            escaped_schema: str = re.escape(schema)
             views = {re.sub(f"^{escaped_schema}\\.", "", view) for view in views}
         return views
 
